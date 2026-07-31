@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Secret Mission</title>
+    <style>
+        body {
+            background-color: #0b0e14;
+            color: #00ffcc;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .card {
+            background: #161b22;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 25px #00ffcc55;
+            border: 2px solid #00ffcc;
+            width: 85%;
+            max-width: 380px;
+        }
+        h1 { font-size: 22px; color: #ff0055; margin-bottom: 10px; }
+        p { font-size: 16px; color: #ffffff; }
+        input {
+            width: 80%;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 2px solid #00ffcc;
+            background: #0d0f12;
+            color: #fff;
+            text-align: center;
+            font-size: 18px;
+            outline: none;
+        }
+        button {
+            padding: 12px 25px;
+            background: #ff0055;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        #message {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffcc00;
+            min-height: 25px;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="lock-screen">
+        <h1>🔒 CLASSIFIED GAME 🔒</h1>
+        <p>अबे ओए! सही पासवर्ड डाल वरना बेइज्जती सहने के लिए तैयार रह!</p>
+        <input type="password" id="passcode" placeholder="Enter Code">
+        <br>
+        <button onclick="checkCode()">UNLOCK</button>
+        <div id="message"></div>
+    </div>
+
+    <div class="card hidden" id="secret-screen">
+        <h1 style="color: #00ffcc;">🎉 MISSION UNLOCKED! 🎉</h1>
+        <p>अबे गधे! आखिरकार सही पासवर्ड डाल ही दिया 🤣</p>
+        <hr style="border-color: #00ffcc; margin: 15px 0;">
+        <p style="color: #ff0055; font-size: 20px;"><b>BEST FRIEND CERTIFICATE</b></p>
+        <p>दुनिया का सबसे बड़ा लोफर और मेरा सबसे ख़ास दोस्त! 🔥❤️</p>
+    </div>
+
+    <script>
+        // गलत पासवर्ड डालने पर आने वाले मेसेज
+        var insults = [
+            "अबे कुत्ते, गलत है! ❌",
+            "अबे कमीने, सही डाल! 🤬",
+            "अबे गधे, क्या कर रहा है? 🐂",
+            "अबे कलवे, थोड़ा दिमाग लगा! 🗿",
+            "अबे मोटे, याद कर पासवर्ड! 🐷",
+            "अबे पागलों के सरदार, सही पासवर्ड डाल! 🤡"
+        ];
+        
+        var count = 0;
+
+        function checkCode() {
+            var code = document.getElementById("passcode").value;
+            var msg = document.getElementById("message");
+
+            // यहाँ '1234' पासवर्ड है, इसे तुम बदल भी सकते हो
+            if (code === "1234") {
+                document.getElementById("lock-screen").classList.add("hidden");
+                document.getElementById("secret-screen").classList.remove("hidden");
+            } else {
+                msg.innerHTML = insults[count % insults.length];
+                count++;
+            }
+        }
+    </script>
+
+</body>
+</html>
